@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinámica: Las Leyes de Newton</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for rendering beautiful physics equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <!-- Defer loading of simulator physics engine -->
+    <script src="simulador.js" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="main-title">Dinámica: Las Leyes de Newton</h1>
+            <p class="subtitle">Fundamentos del movimiento y fuerzas</p>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#ley-1">Ley de Inercia</a></li>
+                    <li><a href="#ley-2">Ley de Aceleración</a></li>
+                    <li><a href="#ley-3">Ley de Acción-Reacción</a></li>
+                    <li><a href="#simulador">🧪 Simulador</a></li>
+                    <li><a href="#aplicaciones">Aplicaciones</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        
+        <!-- Sección 1: Introducción -->
+        <section id="inicio" class="section intro">
+            <h2>Introducción</h2>
+            <p>Isaac Newton formuló en 1687 las tres leyes fundamentales que gobiernan el movimiento de los objetos en nuestro universo. Estas leyes son la base de la mecánica clásica y tienen aplicaciones desde el diseño de vehículos cotidianos hasta el lanzamiento de cohetes espaciales.</p>
+        </section>
+
+        <!-- Sección 2: Primera Ley -->
+        <section id="ley-1" class="section">
+            <h2>Ley de Inercia (Primera Ley)</h2>
+            <div class="card">
+                <h3>Enunciado</h3>
+                <blockquote class="enunciado-quote">
+                    "Todo cuerpo persevera en su estado de reposo o movimiento uniforme y rectilíneo a no ser que sea obligado a cambiar su estado por fuerzas impresas sobre él."
+                </blockquote>
+                
+                <div class="visual-example">
+                    <h4>Ejemplos visuales cotidianos:</h4>
+                    <ul>
+                        <li><span class="emoji">🚌</span> <span class="text">Un pasajero se inclina hacia adelante cuando el autobús frena bruscamente</span></li>
+                        <li><span class="emoji">🎿</span> <span class="text">Un patinador continúa deslizándose en el hielo hasta que la fricción lo detiene</span></li>
+                        <li><span class="emoji">🪑</span> <span class="text">Una silla permanece inmóvil en el salón hasta que alguien ejerce una fuerza para moverla</span></li>
+                    </ul>
+                </div>
+
+                <div class="diagram-container">
+                    <h4>Diagrama de fuerzas (Cuerpo Libre):</h4>
+                    <div class="diagram-media-container">
+                        <img src="assets/diagrams/inertia_diagram.png" alt="Diagrama de fuerzas representando Inercia" class="diagram-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Segunda Ley -->
+        <section id="ley-2" class="section">
+            <h2>Ley de Aceleración (Segunda Ley)</h2>
+            <div class="card">
+                <h3>Fórmula Fundamental</h3>
+                <div class="formula-box">
+                    <span class="formula">F = m × a</span>
+                </div>
+                
+                <div class="formula-explanation">
+                    <ul>
+                        <li><strong>F</strong> = Fuerza neta resultante (medida en Newtons, $N = \text{kg}\cdot\text{m/s}^2$)</li>
+                        <li><strong>m</strong> = Masa inercial del objeto (medida en kilogramos, $\text{kg}$)</li>
+                        <li><strong>a</strong> = Aceleración adquirida (medida en metros por segundo al cuadrado, $\text{m/s}^2$)</li>
+                    </ul>
+                </div>
+
+                <div class="interactive-graph">
+                    <h4>Relación Física de Proporcionalidad:</h4>
+                    <p>La aceleración de un objeto es directamente proporcional a la fuerza neta que actúa sobre él, e inversamente proporcional a su masa ($a = \frac{F}{m}$). A mayor fuerza aplicada sobre una masa constante, se produce una mayor aceleración resultante.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Tercera Ley -->
+        <section id="ley-3" class="section">
+            <h2>Ley de Acción-Reacción (Tercera Ley)</h2>
+            <div class="card">
+                <h3>Enunciado</h3>
+                <blockquote class="enunciado-quote">
+                    "A toda acción corresponde una reacción igual y opuesta. La fuerza con la que un cuerpo A ejerce sobre un cuerpo B es de igual magnitud pero de dirección contraria a la fuerza con la que el cuerpo B ejerce sobre el cuerpo A."
+                </blockquote>
+
+                <div class="action-reaction-examples">
+                    <h4>Ejemplos de pares acción-reacción:</h4>
+                    <ul>
+                        <li>🚀 Un cohete expulsa gases a alta velocidad hacia abajo (Acción) → Los gases empujan al cohete hacia arriba con la misma magnitud de fuerza (Reacción).</li>
+                        <li>🏊 Un nadador empuja el agua hacia atrás con sus manos (Acción) → El agua impulsa al nadador hacia adelante (Reacción).</li>
+                        <li>🎾 Al golpear una pelota con una raqueta, la raqueta deforma y acelera la pelota (Acción) → La pelota empuja a la raqueta frenando su recorrido (Reacción).</li>
+                    </ul>
+
+                    <div class="diagram-action-reaction">
+                        <h4>Diagrama de pares de fuerzas:</h4>
+                        <div class="diagram-media-container">
+                            <img src="assets/diagrams/action_reaction_diagram.png" alt="Diagrama de pares de fuerza Acción y Reacción en un cohete" class="diagram-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección del Simulador -->
+        <section id="simulador" class="section simulator-section">
+            <div class="simulator-title-container">
+                <h2>🧪 Simulador Interactivo: Las Leyes de Newton</h2>
+                <p>Experimenta con la física clásica modificando la masa, fuerza aplicada y la fricción en tiempo real.</p>
+            </div>
+            
+            <div class="simulator-container">
+                <!-- Panel de Control -->
+                <div class="control-panel">
+                    <h3>Configuración del Experimento</h3>
+                    
+                    <div class="object-selector">
+                        <label for="object-type">Seleccionar Objeto:</label>
+                        <div class="select-wrapper">
+                            <select id="object-type">
+                                <option value="carro" selected>Carro de carga (50 kg)</option>
+                                <option value="persona">Persona (70 kg)</option>
+                                <option value="caja">Caja de madera (20 kg)</option>
+                                <option value="coche">Coche deportivo (1200 kg)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="force-controls">
+                        <div class="slider-header">
+                            <label for="applied-force">Fuerza Aplicada (F):</label>
+                            <span id="force-value" class="badge-value">100 N</span>
+                        </div>
+                        <input type="range" id="applied-force" min="0" max="500" value="100" class="styled-slider">
+                    </div>
+
+                    <div class="friction-controls">
+                        <label for="friction-level">Superficie (Fricción):</label>
+                        <div class="select-wrapper">
+                            <select id="friction-level">
+                                <option value="none">Sin Fricción (Roce Cero - μ = 0.00)</option>
+                                <option value="low">Bajo (Hielo - μ = 0.08)</option>
+                                <option value="medium" selected>Medio (Cemento - μ = 0.35)</option>
+                                <option value="high">Alto (Asfalto húmedo - μ = 0.65)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="time-controls">
+                        <label for="experiment-duration">Duración del Experimento:</label>
+                        <div class="select-wrapper">
+                            <select id="experiment-duration">
+                                <option value="5">5 segundos</option>
+                                <option value="10" selected>10 segundos</option>
+                                <option value="20">20 segundos</option>
+                                <option value="continuous">Continuo (Sin límite)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="simulation-actions">
+                        <button id="btn-toggle-play" onclick="togglePlay()" class="btn-play">▶ Iniciar Experimento</button>
+                        <button onclick="resetSimulation()" class="btn-reset">🔄 Reiniciar</button>
+                    </div>
+                </div>
+
+                <!-- Panel de Visualización -->
+                <div class="visualization-panel">
+                    <h3>Visualización del Movimiento</h3>
+                    
+                    <div class="simulation-canvas" id="sim-canvas">
+                        <!-- Representación visual del objeto y su movimiento -->
+                        <div class="object-visual" id="obj-visual">
+                            <span class="object-emoji">🛒</span>
+                            <span class="object-weight">50kg</span>
+                        </div>
+                        
+                        <!-- Flechas vectoriales de Fuerzas actuando sobre el objeto -->
+                        <div class="vector-arrows-container">
+                            <div class="vector-arrow-wrapper force-vector" id="force-arrow">
+                                <div class="vector-line"></div>
+                                <div class="vector-head"></div>
+                                <span class="vector-label">Fuerza Aplicada (F)</span>
+                            </div>
+                            <div class="vector-arrow-wrapper friction-vector" id="friction-arrow">
+                                <div class="vector-head"></div>
+                                <div class="vector-line"></div>
+                                <span class="vector-label">Fricción (f)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Resultados -->
+                    <div class="results-panel">
+                        <h4>Resultados en Tiempo Real:</h4>
+                        
+                        <div class="table-container">
+                            <table class="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Parámetro Físico</th>
+                                        <th>Valor Calculado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="results-body">
+                                    <tr>
+                                        <td>Masa del objeto ($m$)</td>
+                                        <td id="mass-display" class="highlight-val">50 kg</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fuerza Aplicada ($F$)</td>
+                                        <td id="force-display" class="highlight-val">100 N</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fricción Estática Máxima ($f_{\text{est\_máx}} = \mu \cdot m \cdot g$)</td>
+                                        <td id="max-friction-display" class="highlight-val">172 N</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fuerza de Fricción Real ($f$)</td>
+                                        <td id="friction-display" class="highlight-val">100 N</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fuerza Neta ($\Sigma F$)</td>
+                                        <td id="net-force-display" class="highlight-val">0 N (Equilibrio)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Aceleración Resultante ($a = F_{\text{neta}}/m$)</td>
+                                        <td id="acceleration-display" class="highlight-val highlight-acc">0.00 m/s²</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Velocidad Actual ($v$)</td>
+                                        <td id="velocity-display" class="highlight-val highlight-vel">0.00 m/s</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Leyes Activas -->
+                        <div class="laws-active">
+                            <h4>Leyes Físicas en Acción:</h4>
+                            <ul id="active-laws" class="active-laws-list">
+                                <!-- Se rellena dinámicamente con JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Gráfico de Movimiento -->
+                        <div class="graph-container">
+                            <h4>Gráfico en Tiempo Real (Velocidad vs Tiempo)</h4>
+                            <canvas id="motion-graph" width="550" height="220"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instrucciones del Simulador -->
+            <div class="simulator-instructions-container">
+                <div class="simulator-instructions">
+                    <h3>📖 Guía de Experimentación:</h3>
+                    <ol>
+                        <li><strong>Selecciona un objeto</strong> del panel de control para modificar la masa ($m$).</li>
+                        <li><strong>Desliza el control de fuerza</strong> para aplicar una fuerza horizontal ($F$) hacia la derecha.</li>
+                        <li><strong>Elige una superficie</strong> para variar el coeficiente de fricción ($\mu$). Selecciona **Roce Cero** para experimentar un sistema ideal sin fricción.</li>
+                        <li><strong>Ajusta la duración del experimento</strong> (5s, 10s, 20s o Continuo) y presiona **Iniciar Experimento** para ver correr la simulación y graficar el movimiento.</li>
+                        <li>Haz clic en <strong>Reiniciar</strong> para limpiar la pista y volver a comenzar con un nuevo experimento.</li>
+                    </ol>
+                </div>
+
+                <div class="physics-explanation">
+                    <h4>Fundamento Dinámico:</h4>
+                    <p>La fuerza de rozamiento actúa siempre en sentido opuesto al desplazamiento y equivale a $f = \mu \cdot m \cdot g$. De acuerdo con la Segunda Ley de Newton, la aceleración se produce únicamente si la fuerza aplicada es mayor que esta fuerza de fricción límite, resultando en una aceleración de $a = \frac{F - f}{m}$.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Aplicaciones -->
+        <section id="aplicaciones" class="section">
+            <h2>Aplicaciones en la Vida Cotidiana</h2>
+            
+            <div class="applications-grid">
+                <article class="application-card">
+                    <div class="app-icon">🏎️</div>
+                    <h3>Diseño de Vehículos</h3>
+                    <p>Los sistemas de frenado, los airbags y los cinturones de seguridad están basados directamente en la Ley de Inercia para contrarrestar la energía cinética y proteger a los pasajeros ante desaceleraciones bruscas.</p>
+                </article>
+
+                <article class="application-card">
+                    <div class="app-icon">🏀</div>
+                    <h3>Deportes</h3>
+                    <p>Los atletas aplican la Tercera Ley al empujar contra el suelo o bloques de salida para impulsarse. El cálculo de trayectorias de balones y proyectiles se basa en la Segunda Ley.</p>
+                </article>
+
+                <article class="application-card">
+                    <div class="app-icon">🚀</div>
+                    <h3>Ingeniería Aeroespacial</h3>
+                    <p>El lanzamiento de satélites y la propulsión a chorro de cohetes representan la aplicación pura del principio de acción-reacción, donde la masa expulsada genera empuje ascendente.</p>
+                </article>
+
+                <article class="application-card">
+                    <div class="app-icon">🏗️</div>
+                    <h3>Estructuras y Construcción</h3>
+                    <p>La estabilidad de edificios y puentes se calcula mediante la estática de Newton ($\Sigma F = 0$). Los ingenieros analizan las fuerzas de apoyo y fricción para garantizar la seguridad.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>Bibliografía</h3>
+            <ul>
+                <li>Halliday, D. & Resnick, R. (2018). Física para Ciencias e Ingeniería.</li>
+                <li>Tipler, P. A. (2019). Física: Un enfoque conceptual.</li>
+                <li>Newton, I. (1687). Philosophiæ Naturalis Principia Mathematica.</li>
+            </ul>
+
+            <div class="author-info">
+                <h4>Desarrollado por:</h4>
+                <p class="author-name">Prof. Ingeniero Rodolfo Aldo Rodríguez</p>
+                <p class="author-dept">Ingeniería y Educación a Distancia</p>
+            </div>
+
+            <p class="credits">Diseñado como recurso educativo para el curso de EaD</p>
+            
+            <div class="footer-links">
+                <a href="#inicio" class="back-to-top">⬆ Volver arriba</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
